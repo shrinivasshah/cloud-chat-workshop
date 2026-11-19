@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@theme inline {
+ --color-background: var(--background); --color-foreground: var(--foreground);
+ --color-card: var(--card); --color-card-foreground: var(--foreground);
+ --color-popover: var(--card); --color-popover-foreground: var(--foreground);
+ --color-primary: var(--primary); --color-primary-foreground: #ffffff;
+ --color-secondary: #edf3f1; --color-secondary-foreground: #26483f;
+ --color-muted: #f1f4f3; --color-muted-foreground: #5b6b67;
+ --color-accent: #e8f4ee; --color-accent-foreground: #175a43;
+ --color-destructive: #b42318; --color-border: #dce4df;
+ --color-input: #cbd7d0; --color-ring: #4f9e7d;
+ --radius-sm: .375rem; --radius-md: .5rem; --radius-lg: .75rem; --radius-xl: 1rem;
+}
+:root { --background:#f6f7f4; --foreground:#1b3028; --card:#fff; --primary:#225c46; }
+@layer base {
+ * { @apply border-border; }
+ body { @apply bg-background text-foreground; margin:0; font-family:Arial,Helvetica,sans-serif; }
+ button { cursor:pointer; } button:disabled { cursor:not-allowed; }
+ a { @apply underline-offset-4; }
+}
+.messages { scrollbar-width:thin; scrollbar-color:#c0d1c7 transparent; }
+.message { overflow-wrap:anywhere; }
+.message:target { outline:3px solid #6dab87; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }

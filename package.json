@@ -1,0 +1,23 @@
+{
+  "name": "cloud-chat-workshop",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-simple.mjs",
+    "build": "npm run build -w @workshop/web",
+    "start": "WORKSHOP_PRODUCTION=1 node scripts/dev-simple.mjs",
+    "test": "node --test tests/unit/*.test.js",
+    "test:progression": "playwright test tests/e2e/progression.spec.js",
+    "test:simple": "node scripts/test-simple.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
