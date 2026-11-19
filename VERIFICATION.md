@@ -11,3 +11,7 @@ Passed: unit tests (3), Compose config validation, both production container bui
 ## 03-postgres-history
 
 Passed against the final reviewed code: 4 unit tests; production container builds; cross-backend/room-isolation/competing-worker integration; and database-container recreation plus both backend restarts, preserving message IDs/text through the named volume. Added transactional outbox, strict string/NUL/body validation, UTF-8-safe body decoding, graceful shutdown and requeue on transient worker failures. Recovery is a bounded 100-message snapshot, not unlimited replay or exactly-once transport.
+
+## 04-nginx-proxy
+
+Passed: Compose config; `nginx -t`; complete messaging and competing-worker tests through port 8088; HTTP health requests reached both backend IDs; proxied Next.js page returned the workshop heading. Prior direct-backend tests establish cross-process fan-out; proxy tests establish the actual Upgrade path. No TLS/public exposure configured.

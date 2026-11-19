@@ -1,6 +1,6 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 04 · Persist the conversation** (`v2/04-postgres-history`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Current checkpoint: 05 · One origin with NGINX** (`v2/05-nginx-proxy`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop
@@ -8,7 +8,7 @@ npm ci
 docker --context colima compose up --build -d --wait --remove-orphans
 ```
 
-Open **http://127.0.0.1:3100**. Try three tabs and follow messages across backend replicas.
+Open **http://127.0.0.1:8088**. Try three tabs and follow messages across backend replicas.
 
 ## Recommended branches
 
