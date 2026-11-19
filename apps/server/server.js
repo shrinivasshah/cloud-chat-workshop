@@ -19,6 +19,7 @@ async function body(request) {
 const server = http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');
+    if (request.method === 'GET' && url.pathname === '/api/live') return json(response,200,{ok:true,backendId});
     if (request.method === 'GET' && url.pathname === '/api/health') { await checkStorage(); return json(response, 200, { ok: true, backendId, storageMode }); }
     const roomRoute = url.pathname.match(/^\/api\/rooms\/([a-z0-9-]{1,40})\/messages$/);
     if (roomRoute && request.method === 'GET') return json(response, 200, { messages: await listMessages(roomRoute[1]), backendId });

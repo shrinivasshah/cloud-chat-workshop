@@ -15,3 +15,7 @@ Passed against the final reviewed code: 4 unit tests; production container build
 ## 04-nginx-proxy
 
 Passed: Compose config; `nginx -t`; complete messaging and competing-worker tests through port 8088; HTTP health requests reached both backend IDs; proxied Next.js page returned the workshop heading. Prior direct-backend tests establish cross-process fan-out; proxy tests establish the actual Upgrade path. No TLS/public exposure configured.
+
+## 05-kubernetes-helm
+
+Passed: Helm 4.3 lint/render; explicit loopback kubeconfig guard; local kind image loading; Helm release readiness; rollout status and server-side dry-run validation. Real tests addressed two distinct ready backend pods and then the NGINX Service, confirming fan-out, room isolation and competing workers in both paths. Postgres pod replacement retained the message through its PVC. Temporary port-forwards were stopped. Compose and Kubernetes use separate data stores; no external cluster/global kubeconfig was used.

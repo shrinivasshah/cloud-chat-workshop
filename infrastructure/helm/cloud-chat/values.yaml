@@ -1,0 +1,10 @@
+apiImage: cloud-chat-api:local
+webImage: cloud-chat-web:local
+imagePullPolicy: Never
+backendReplicas: 2
+workerReplicas: 2
+postgresImage: postgres:17.6-bookworm
+rabbitmqImage: rabbitmq:4.1.4-management
+nginxImage: nginx:1.28-alpine
+storageSize: 1Gi
+# Demo-only credentials. Do not use this chart on a public or shared production cluster.

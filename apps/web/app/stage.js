@@ -1,1 +1,1 @@
-export const stage = {"number": 5, "title": "One origin with NGINX", "simple": false, "pair": false, "jobs": true, "ai": false, "persistence": true};
+export const stage = {"number": 6, "title": "Local Kubernetes + Helm", "simple": false, "pair": false, "jobs": true, "ai": false, "persistence": true};

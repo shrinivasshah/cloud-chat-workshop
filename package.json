@@ -16,6 +16,8 @@
     "test": "node --test tests/unit/*.test.js",
     "test:integration": "node scripts/integration.mjs",
     "test:persistence": "node scripts/persistence.mjs",
+    "kube:deploy": "node scripts/kube.mjs",
+    "test:kube": "node scripts/kube-test.mjs",
     "test:progression": "playwright test tests/e2e/progression.spec.js"
   },
   "devDependencies": {
