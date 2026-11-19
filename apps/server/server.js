@@ -10,14 +10,17 @@ const { connection, channel } = await connectBroker();
 const sockets = new WebSocketServer({ noServer: true, maxPayload: 16384 });
 function json(response, status, data) { response.writeHead(status, { 'content-type':'application/json', 'cache-control':'no-store', 'x-backend-id': backendId }); response.end(JSON.stringify(data)); }
 async function body(request) {
+  if (Number(request.headers['content-length']) > 16384) { request.resume(); throw new InputError('Request body is too large.',413); }
   const chunks = []; let bytes = 0;
-  for await (const chunk of request) { bytes += chunk.length; if (bytes > 16384) throw new InputError('Request body is too large.', 413); chunks.push(chunk); }
+  for await (const chunk of request.iterator({destroyOnReturn:false})) { bytes += chunk.length; if (bytes > 16384) { request.resume(); throw new InputError('Request body is too large.',413); } chunks.push(chunk); }
   let data; try { data = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw new InputError('Body must be valid JSON.'); }
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new InputError('Body must be a JSON object.');
   return data;
 }
+function allowedOrigin(origin) { if (!origin) return true; try { const url=new URL(origin); return ['http:','https:'].includes(url.protocol) && ['localhost','127.0.0.1','[::1]'].includes(url.hostname); } catch { return false; } }
 const server = http.createServer(async (request, response) => {
   try {
+    if (!allowedOrigin(request.headers.origin)) return json(response,403,{error:'Only local workshop origins are allowed.'});
     const url = new URL(request.url, 'http://localhost');
     if (request.method === 'GET' && url.pathname === '/api/live') return json(response,200,{ok:true,backendId});
     if (request.method === 'GET' && url.pathname === '/api/health') { await checkStorage(); return json(response, 200, { ok: true, backendId, storageMode }); }
@@ -56,6 +59,7 @@ const { consumerTag } = await channel.consume(queue, envelope => {
   } catch (error) { console.error('Invalid event:', error.message); channel.nack(envelope, false, false); }
 });
 server.on('upgrade', (request, socket, head) => {
+  if (!allowedOrigin(request.headers.origin)) { socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); socket.destroy(); return; }
   let url; try { url = new URL(request.url, 'http://localhost'); } catch { socket.destroy(); return; }
   const room = url.searchParams.get('room') || '';
   if (url.pathname !== '/ws' || !/^[a-z0-9-]{1,40}$/.test(room)) { socket.destroy(); return; }

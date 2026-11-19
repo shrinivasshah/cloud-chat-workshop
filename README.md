@@ -1,6 +1,6 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 06 · Local Kubernetes + Helm** (`v2/06-kubernetes-helm`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Current checkpoint: 07 · Prove every layer** (`v2/07-testing-ci`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop

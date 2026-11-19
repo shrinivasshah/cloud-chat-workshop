@@ -1,0 +1,31 @@
+name: Workshop PR checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PLAYWRIGHT_SKIP_BROWSER_GC: "1"
+      DOCKER_CONTEXT: default
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm test && npm run test:ui && npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: docker compose up --build -d --wait
+      - run: npm run test:api && npm run test:integration && npm run test:persistence && npm run test:e2e
+      - name: Container logs
+        if: always()
+        run: docker compose logs --tail=100
+      - name: Stop ephemeral CI containers
+        if: always()
+        run: docker compose down

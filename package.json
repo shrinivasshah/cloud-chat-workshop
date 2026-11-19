@@ -18,9 +18,18 @@
     "test:persistence": "node scripts/persistence.mjs",
     "kube:deploy": "node scripts/kube.mjs",
     "test:kube": "node scripts/kube-test.mjs",
+    "test:ui": "vitest run",
+    "test:api": "node --test tests/api/*.test.mjs",
+    "test:e2e": "playwright test",
+    "verify": "npm test && npm run test:ui && npm run build && npm run test:api && npm run test:integration && npm run test:e2e",
     "test:progression": "playwright test tests/e2e/progression.spec.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@playwright/test": "^1.65.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "jsdom": "^29.1.1",
+    "vitest": "^5.1.1"
   }
 }

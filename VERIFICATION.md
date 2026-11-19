@@ -19,3 +19,9 @@ Passed: Compose config; `nginx -t`; complete messaging and competing-worker test
 ## 05-kubernetes-helm
 
 Passed: Helm 4.3 lint/render; explicit loopback kubeconfig guard; local kind image loading; Helm release readiness; rollout status and server-side dry-run validation. Real tests addressed two distinct ready backend pods and then the NGINX Service, confirming fan-out, room isolation and competing workers in both paths. Postgres pod replacement retained the message through its PVC. Temporary port-forwards were stopped. Compose and Kubernetes use separate data stores; no external cluster/global kubeconfig was used.
+
+## 06-testing-ci
+
+Passed: 4 Node unit tests, 4 React Testing Library tests, 4 live API validation tests, real cross-backend/competing-worker integration and 3 Chromium end-to-end tests (two tabs, reload history, room isolation, HTML escaping, retry and mobile width). Production web image builds successfully. The GitHub Actions PR workflow is saved but **not run remotely**.
+
+The broader test run caught transient RabbitMQ publish failures after the existing 20-GiB Docker VM briefly exhausted disk during image builds. Postgres/outbox retained the messages. Removed only identified, regenerable caches created by this workshop, restarted its broker and verified delivery recovery. Unrelated images/volumes were preserved. Split API dependencies from Next.js and switched the web runtime to standalone output to reduce runtime storage. Tests also exposed a proxy startup/DNS readiness gap; explicit web/proxy health checks now gate startup. Tests were rerun after these fixes, not merely marked passed from an earlier build.
