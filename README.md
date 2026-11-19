@@ -1,6 +1,6 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 08 · Local model catch-up** (`v2/08-local-model-catchup`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Default branch: `course`, the completed application.** The exact final teaching checkpoint is `v2/08-local-model-catchup`. Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop
@@ -9,6 +9,16 @@ docker --context colima compose up --build -d --wait --remove-orphans
 ```
 
 Open **http://127.0.0.1:8088**. Try three tabs and follow messages across backend replicas.
+
+## Start from the two-person lesson
+
+```sh
+git switch v2/01-two-person
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:3200 in two tabs. Join as Ada in one and Ben in the other. See the progression guide before switching a running stack.
 
 ## Recommended branches
 
@@ -23,11 +33,11 @@ Open **http://127.0.0.1:8088**. Try three tabs and follow messages across backen
 
 [Exact checkout, run and test commands](docs/REVISED-PROGRESSION.md) · [shadcn/ui provenance](docs/UI-PROVENANCE.md)
 
-Stop the current dev process or this project’s Compose stack before switching. Run `npm ci` after each checkout. Never delete volumes merely to switch lessons. `main` and all original `01-…` through `07-…` branches are unchanged. `07-local-model-catchup` is the original final fallback.
+Stop the current dev process or this project’s Compose stack before switching. Run `npm ci` after each checkout. Never delete volumes merely to switch lessons. The eight `v2/…` checkpoint branches are included in this private GitHub repository. The original `main` and `01-…` through `07-…` branches remain unchanged on the original Mac checkout and are not uploaded.
 
 ## Boundaries
 
-Local unauthenticated teaching app, not a public product. Use test data. No hosted cloud, AWS provisioning, publication or paid service. Keep ports on loopback. Do not change the global Kubernetes context. The original topic documents retain their 01–07 numbering; v2 adds a separate group-chat step before RabbitMQ.
+Local unauthenticated teaching app, not a public product. Use test data. Private GitHub source hosting only. No public publishing, hosted application, AWS provisioning or paid service. Keep ports on loopback. Do not change the global Kubernetes context. The original topic documents retain their 01–07 numbering; v2 adds a separate group-chat step before RabbitMQ.
 
 ## Complete app and verification
 

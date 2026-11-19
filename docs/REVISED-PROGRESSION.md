@@ -1,6 +1,6 @@
 # Recommended progression: v2
 
-This revision starts with a real, deliberately small two-person conversation, not a tab-local mock. The original seven checkpoint branch refs remain unchanged. Eight new, cumulative snapshots add one teaching idea at a time, with actual shadcn/ui throughout.
+This revision starts with a real, deliberately small two-person conversation, not a tab-local mock. The original seven checkpoint branch refs remain unchanged locally on the original Mac. The private GitHub repository contains `course` plus the eight `v2/…` refs only. Eight new, cumulative snapshots add one teaching idea at a time, with actual shadcn/ui throughout.
 
 ## Exact checkout and run commands
 
@@ -11,7 +11,7 @@ cd ~/cloud-chat-workshop
 docker --context colima compose stop
 ```
 
-Never remove named volumes to switch lessons. Do not run global Docker prune. `main` is the initial setup, not the app.
+Never remove named volumes to switch lessons. Do not run global Docker prune. On the original Mac, `main` is the preserved initial setup, not the app. The GitHub default branch is `course`.
 
 ### 1. Two people, one conversation
 
@@ -93,6 +93,6 @@ The pair/group progression tests run real network connections in three independe
 
 ## Fallback and resources
 
-`git switch 07-local-model-catchup` returns to the unchanged original final code. Other original `01-…` through `06-…` refs also remain intact. Runtime data is not versioned in Git; branch checkout does not reset it.
+In the original Mac checkout only, `git switch 07-local-model-catchup` returns to the unchanged original final code. Original refs are not included in the private GitHub upload. Other original `01-…` through `06-…` refs also remain intact. Runtime data is not versioned in Git; branch checkout does not reset it.
 
-Check `docker --context colima system df` and `colima ssh -- df -h /var/lib/docker` before builds. The existing 20 GB VM has limited headroom. Build just the changed service when appropriate: `docker --context colima compose up --build -d --wait --no-deps web`, then ensure the proxy is healthy. Do not delete unrelated images or volumes. No paid services, external publishing, cloud provisioning, global context changes or security setting changes are part of this workshop.
+Check `docker --context colima system df` and `colima ssh -- df -h /var/lib/docker` before builds. The existing 20 GB VM has limited headroom. Build just the changed service when appropriate: `docker --context colima compose up --build -d --wait --no-deps web`, then ensure the proxy is healthy. Do not delete unrelated images or volumes. Private GitHub source hosting is authorized; no paid services, public publishing, application cloud provisioning, global context changes or security setting changes are part of this workshop.
