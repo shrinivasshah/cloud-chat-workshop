@@ -1,5 +1,33 @@
 # Verification log
 
+## v2 revision: two-person first + actual shadcn/ui (19 November 2026)
+
+Completed on the same Apple M3 Mac. The default checkout is `v2/08-local-model-catchup`; the active Compose preview is **http://127.0.0.1:8088/?room=workshop-demo**. All original refs were compared against their saved SHA values and are unchanged, including `main` and `07-local-model-catchup` (`8bc8ead`). The original web image is also retained as `cloud-chat-web:original-v1` without duplicating its layers.
+
+### What actually ran
+
+- Every new v2 checkpoint: Node unit tests, Next.js production build and Git whitespace validation. Stages 03–08 also passed Compose configuration validation. The infrastructure stage source comes from the preserved original checkpoints; separate fresh Docker runtime builds were **not** repeated for every intermediate stage.
+- `v2/01-two-person`: checked out the committed branch, ran a clean `npm ci`, protocol checks and production build, then ran real independent Chromium contexts. Ada and Ben exchanged messages in both directions; a duplicate third seat was rejected; after Ada disconnected, another tab reclaimed her seat and recovered in-memory history. Mobile width passed. The server additionally rejected an unknown identity and an unrelated browser origin, rejected NUL, preserved Unicode, and assigned the author from the admitted connection even when a payload tried to impersonate someone else.
+- `v2/02-group-chat`: repeated clean checkout/install/build and protocol checks. Three independent browsers joined as Ada, Ben and Charlie; all three sent messages, each delivered once to every participant. Presence showed three participants. No RabbitMQ or database was needed for either starter test.
+- Final shadcn frontend: actual generated CLI 4.23.0 primitives, 5 RTL tests, production Next build, and one web-only Docker image build. No duplicate API builds or unrelated cleanup. The live 8088 app was upgraded and checked for its expected heading and healthy PostgreSQL/outbox API.
+- Final aggregate `npm run verify` after a clean `npm ci`: 13 Node tests, 5 RTL tests, production build, 4 live API tests, cross-backend fan-out/room isolation/competing-worker tests, and 4 Chromium UI tests. The added test uses three independent browsers across both backend replicas. Existing reload/history, escaping, mobile and failed-send/draft/retry coverage passed.
+- The default final browser run intentionally skips the two branch-specific starter cases and the optional model case. The starter cases passed on their actual branches as described above. `npm run test:e2e:model` separately passed against the live 8088 app and actual native Qwen model, including source-link navigation.
+- `npm run test:persistence`: workshop Postgres container recreation and both API restarts preserved the same message ID/text via its named volume.
+- `npm run kube:deploy` and `npm run test:kube`: updated only the existing project-local kind cluster; Helm lint/render, explicit loopback kubeconfig guard, image load, rollouts and server dry-run passed. Two distinct backend pods, proxied WebSockets, competing workers and Postgres pod replacement/PVC history passed. No global Kubernetes context was used. Temporary port-forwards closed.
+- Pair, three-person and final screenshots were inspected. No horizontal clipping in the tested desktop/mobile layouts. Temporary host preview/test listeners on 3200, 4201 and 4202 were closed, and the repository returned to the final v2 branch.
+
+### Findings and limits
+
+Two initial browser assertions were corrected: an error selector collided with Next.js's route announcer, and a repeated test reused an old in-memory message string. The final tests use the chat region and unique message text, and passed again from clean branch checkouts. Neither was hidden or counted as a pass before correction.
+
+The first lesson's two-seat limit is enforced by its real server, not by a browser-only state switch. It is still not authentication: anyone local can claim a free named seat. The next lesson allows distinct names with a 32-active-connection lab guard. The distributed RabbitMQ lesson intentionally drops process-local seat/presence semantics rather than pretending they are a global identity service. No production auth or room ACLs were added.
+
+No new model training or quality claim is made by the UI change. The previous synthetic model evaluation and its imperfect-relevance caveat still apply. GitHub-hosted CI remains **unrun**, and nothing was published or deployed to AWS/Vercel. The Docker data disk had about **2.6 GiB free** at the final check; future builds should still check storage. No security settings, VM resources, unrelated images/volumes or global context were changed.
+
+## Preserved original checkpoint verification
+
+The entries below describe the unchanged original 01–07 branches, not the revised numbering.
+
 ## 01-nextjs-starter (19 November 2026, Apple M3 / Node 24)
 
 Passed: 3 Node unit tests; Next.js production build; HTTP smoke against the production server, then stopped the smoke server. Browser interaction is not tested at this checkpoint and is added later.
