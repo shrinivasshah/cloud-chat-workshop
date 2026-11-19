@@ -25,3 +25,27 @@ Passed: Helm 4.3 lint/render; explicit loopback kubeconfig guard; local kind ima
 Passed: 4 Node unit tests, 4 React Testing Library tests, 4 live API validation tests, real cross-backend/competing-worker integration and 3 Chromium end-to-end tests (two tabs, reload history, room isolation, HTML escaping, retry and mobile width). Production web image builds successfully. The GitHub Actions PR workflow is saved but **not run remotely**.
 
 The broader test run caught transient RabbitMQ publish failures after the existing 20-GiB Docker VM briefly exhausted disk during image builds. Postgres/outbox retained the messages. Removed only identified, regenerable caches created by this workshop, restarted its broker and verified delivery recovery. Unrelated images/volumes were preserved. Split API dependencies from Next.js and switched the web runtime to standalone output to reduce runtime storage. Tests also exposed a proxy startup/DNS readiness gap; explicit web/proxy health checks now gate startup. Tests were rerun after these fixes, not merely marked passed from an earlier build.
+
+## 07-local-model-catchup and final verification
+
+Passed against the completed application on 19 November 2026:
+
+- 13 Node unit tests, including bounded retrieval, exact-quote/citation validation, unknown references, missing/invalid output, cancellation/timeout, external-endpoint rejection, redirect blocking and commitment retention.
+- 5 React Testing Library tests, including cited catch-up rendering and clearing on room changes.
+- Next.js production build and lean Docker runtime builds.
+- 4 live API tests: malformed/types/NUL input, byte limit, Unicode and unrelated browser origins.
+- Real two-backend fan-out, room isolation and two competing workers.
+- PostgreSQL container recreation and both backend restarts, preserving message identity/text through the named volume.
+- 3 Chromium chat/UI tests. The ordinary browser run deliberately skips the model-specific case; that case was then run separately and passed with the actual native Qwen model.
+- Real local-model API smoke through Compose/NGINX, with a separate room excluded and exact room-scoped citations; empty selection bypasses the model.
+- Updated Helm lint/render, local kind image loading, rollout and server dry-run validation; two distinct Kubernetes backend pods, NGINX Upgrade and competing workers; Postgres pod replacement preserving PVC history.
+- The real model/API smoke also passed through the Kubernetes NGINX Service. All temporary Kubernetes test port-forwards were closed.
+- Final `npm run verify`, persistence and real-model browser checks all passed. Git whitespace and JSON artifact checks passed. The completed browser screenshot was inspected for layout/clipping.
+
+### Model evaluation honesty
+
+Two real local-model synthetic fixture runs are recorded in `evaluation/latest-local-report.json`. Exact-quote and citation-membership checks passed. On the explicit-commitments fixture, raw model term coverage was 0.4; retaining explicit source markers raised the final quoted output's term coverage to 1.0. On the instruction-in-data fixture, the model still selected the instruction text as a quoted highlight; it was not executed or classified as a decision. This is a known relevance failure, not a prompt-injection-robustness success. The earlier paraphrase baseline invented an assignee and is retained as a failed experiment. No training or fine-tuning occurred, and these fixtures do not establish general model quality.
+
+### Not run / remaining boundaries
+
+GitHub-hosted CI was not run because nothing was published. No AWS, Vercel, SNS/SQS, MongoDB or DynamoDB service was provisioned. This is an unauthenticated local educational app, not production-hardened software. No real private conversation data was used for evals. The initial 20-GiB Docker data disk has about 2.7 GiB free after final tests; future builds should check storage and avoid global/unrelated cleanup. Runtime images are about 356 MB API / 431 MB web. Existing Colima resource settings, unrelated images/volumes, global Docker context and global Kubernetes configuration were preserved.

@@ -125,6 +125,8 @@ spec:
           env:
             - { name: HOST, value: "0.0.0.0" }
             - { name: PORT, value: "4100" }
+            - { name: OLLAMA_URL, value: "http://host.lima.internal:11434" }
+            - { name: OLLAMA_MODEL, value: "qwen2.5:1.5b" }
             - name: BACKEND_ID
               valueFrom:
                 fieldRef: { fieldPath: metadata.name }

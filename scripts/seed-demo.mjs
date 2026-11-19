@@ -1,0 +1,4 @@
+const base=process.env.BASE_URL || 'http://127.0.0.1:8088';const room='workshop-demo';
+const history=await(await fetch(`${base}/api/rooms/${room}/messages`)).json();if(history.messages?.length){console.log('Demo room already has messages; preserving them.');process.exit(0);}
+for(const message of [{author:'Mira',text:'Decision: use PostgreSQL to store room history.'},{author:'Ada',text:'I will write the rollback checklist before Thursday.'},{author:'Noah',text:'Open question: who will review the deployment?'},{author:'Mira',text:'Decision: the workshop demo is on Friday.'}]){const response=await fetch(`${base}/api/rooms/${room}/messages`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});if(!response.ok)throw new Error('Cannot seed demo');}
+console.log('Demo ready: '+base+'/?room=workshop-demo');

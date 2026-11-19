@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+const base=process.env.BASE_URL || 'http://127.0.0.1:8088';const room=`model-${Date.now()}`;
+await fetch(`${base}/api/rooms/${room}-other/messages`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({author:'Other room',text:'Decision: the other room demo is Sunday.'})});
+const ids=[];for(const message of [{author:'Mira',text:'Decision: the demo is on Friday.'},{author:'Ada',text:'I will write the rollback checklist before Thursday.'}]){const r=await fetch(`${base}/api/rooms/${room}/messages`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(message)});assert.equal(r.status,201);ids.push((await r.json()).message.id);}
+const response=await fetch(`${base}/api/rooms/${room}/catch-up`,{method:'POST',headers:{'content-type':'application/json'},body:'{}',signal:AbortSignal.timeout(90000)});const result=await response.json();assert.equal(response.status,200,JSON.stringify(result));
+const items=Object.values(result.summary).flat();assert.ok(items.length);assert.ok(items.every(item=>item.sourceIds.length&&item.sourceIds.every(id=>ids.includes(id))));assert.equal(result.retrieval.selectedCount,2);assert.ok(result.sources.every(source=>source.room===room));assert.ok(result.model);
+console.log('PASS: real local model through API/NGINX, structured output and room-scoped citations',JSON.stringify({model:result.model,latencyMs:result.latencyMs,summary:result.summary}));
+const empty=await(await fetch(`${base}/api/rooms/empty-model-${Date.now()}/catch-up`,{method:'POST',headers:{'content-type':'application/json'},body:'{}'})).json();assert.equal(empty.model,null);assert.equal(empty.sources.length,0);

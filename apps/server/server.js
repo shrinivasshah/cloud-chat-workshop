@@ -1,3 +1,4 @@
+import { summarizeRoom } from './catchup.js';
 import http from 'node:http';
 import { WebSocketServer, WebSocket } from 'ws';
 import { makeMessage, InputError } from '@workshop/core';
@@ -8,7 +9,7 @@ const jobs = new Map();
 await initializeStore();
 const { connection, channel } = await connectBroker();
 const sockets = new WebSocketServer({ noServer: true, maxPayload: 16384 });
-function json(response, status, data) { response.writeHead(status, { 'content-type':'application/json', 'cache-control':'no-store', 'x-backend-id': backendId }); response.end(JSON.stringify(data)); }
+function json(response, status, data) { if(response.destroyed) return; response.writeHead(status, { 'content-type':'application/json', 'cache-control':'no-store', 'x-backend-id': backendId }); response.end(JSON.stringify(data)); }
 async function body(request) {
   if (Number(request.headers['content-length']) > 16384) { request.resume(); throw new InputError('Request body is too large.',413); }
   const chunks = []; let bytes = 0;
@@ -24,6 +25,13 @@ const server = http.createServer(async (request, response) => {
     const url = new URL(request.url, 'http://localhost');
     if (request.method === 'GET' && url.pathname === '/api/live') return json(response,200,{ok:true,backendId});
     if (request.method === 'GET' && url.pathname === '/api/health') { await checkStorage(); return json(response, 200, { ok: true, backendId, storageMode }); }
+    const catchupRoute = url.pathname.match(/^\/api\/rooms\/([a-z0-9-]{1,40})\/catch-up$/);
+    if(catchupRoute && request.method==='POST') {
+      const options=await body(request);const controller=new AbortController();
+      response.on('close',()=>{if(!response.writableEnded)controller.abort();});
+      const result=await summarizeRoom(await listMessages(catchupRoute[1]),{limit:options.limit,after:options.after},{signal:controller.signal});
+      return json(response,200,{...result,room:catchupRoute[1]});
+    }
     const roomRoute = url.pathname.match(/^\/api\/rooms\/([a-z0-9-]{1,40})\/messages$/);
     if (roomRoute && request.method === 'GET') return json(response, 200, { messages: await listMessages(roomRoute[1]), backendId });
     if (roomRoute && request.method === 'POST') {

@@ -11,6 +11,8 @@ x-api: &api
     PORT: 4100
     AMQP_URL: amqp://workshop:workshop-local@rabbitmq:5672
     DATABASE_URL: postgres://workshop:workshop-local@postgres:5432/workshop
+    OLLAMA_URL: ${OLLAMA_URL:-http://host.lima.internal:11434}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
   healthcheck:
     test: [CMD, node, -e, "fetch('http://localhost:4100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
     interval: 5s

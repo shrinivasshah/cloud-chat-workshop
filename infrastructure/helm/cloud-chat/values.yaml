@@ -8,3 +8,5 @@ rabbitmqImage: rabbitmq:4.1.4-management
 nginxImage: nginx:1.28-alpine
 storageSize: 1Gi
 # Demo-only credentials. Do not use this chart on a public or shared production cluster.
+ollamaUrl: http://host.lima.internal:11434
+ollamaModel: qwen2.5:1.5b

@@ -1,6 +1,6 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 07 · Prove every layer** (`v2/07-testing-ci`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Current checkpoint: 08 · Local model catch-up** (`v2/08-local-model-catchup`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop
@@ -28,3 +28,18 @@ Stop the current dev process or this project’s Compose stack before switching.
 ## Boundaries
 
 Local unauthenticated teaching app, not a public product. Use test data. No hosted cloud, AWS provisioning, publication or paid service. Keep ports on loopback. Do not change the global Kubernetes context. The original topic documents retain their 01–07 numbering; v2 adds a separate group-chat step before RabbitMQ.
+
+## Complete app and verification
+
+Open **http://127.0.0.1:8088/?room=workshop-demo**. `npm run seed:demo` adds the synthetic lesson conversation. Optional catch-up uses the existing native Ollama model `qwen2.5:1.5b` and shows exact citations, not unchecked paraphrases. Selection relevance remains imperfect.
+
+```sh
+npm run verify
+npm run test:persistence
+npm run evaluate:model
+npm run test:e2e:model
+npm run kube:deploy
+npm run test:kube
+```
+
+See [VERIFICATION.md](VERIFICATION.md) for actual runs, caveats and the saved, not remotely executed, GitHub workflow. Kubernetes is optional and uses the project-local kubeconfig. Compose and Kubernetes data are separate.

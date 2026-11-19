@@ -22,6 +22,10 @@
     "test:api": "node --test tests/api/*.test.mjs",
     "test:e2e": "playwright test",
     "verify": "npm test && npm run test:ui && npm run build && npm run test:api && npm run test:integration && npm run test:e2e",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "test:model": "node scripts/model-smoke.mjs",
+    "evaluate:model": "node scripts/evaluate-model.mjs",
+    "test:e2e:model": "RUN_LOCAL_MODEL=1 playwright test --grep \"local catch-up\"",
     "test:progression": "playwright test tests/e2e/progression.spec.js"
   },
   "devDependencies": {
