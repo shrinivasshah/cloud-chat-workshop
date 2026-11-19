@@ -1,6 +1,6 @@
 # Next.js starter: real chat first
 
-Two fixed seats, Ada and Ben. Run `npm ci`, `npm run dev`, and open http://127.0.0.1:3200. Messages travel over a real loopback WebSocket server on 4201. The server holds the newest 100 messages in memory, not browser-local state. It clears on restart.
+Three or more distinct local names. Run `npm ci`, `npm run dev`, and open http://127.0.0.1:3200. Messages travel over a real loopback WebSocket server on 4201. The server holds the newest 100 messages in memory, not browser-local state. It clears on restart.
 
 Trace: browser → WebSocket server → each admitted browser. Next.js renders the page and client UI. Read [the revised guide](REVISED-PROGRESSION.md) for capacity, reconnect and test instructions.
 

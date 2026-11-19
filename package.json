@@ -15,7 +15,7 @@
     "start": "WORKSHOP_PRODUCTION=1 node scripts/dev-simple.mjs",
     "test": "node --test tests/unit/*.test.js",
     "test:progression": "playwright test tests/e2e/progression.spec.js",
-    "test:simple": "node scripts/test-simple.mjs"
+    "test:simple": "CHAT_MODE=group node scripts/test-simple.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1"

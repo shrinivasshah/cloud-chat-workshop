@@ -1,6 +1,6 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 01 · Two people, one conversation** (`v2/01-two-person`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Current checkpoint: 02 · Add a third person** (`v2/02-group-chat`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop
@@ -8,7 +8,7 @@ npm ci
 npm run dev
 ```
 
-Open **http://127.0.0.1:3200**. Join as Ada in one tab and Ben in another. The server enforces the two active seats.
+Open **http://127.0.0.1:3200**. Join three independent tabs with distinct names.
 
 ## Recommended branches
 
