@@ -1,6 +1,6 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 03 · Distribute with RabbitMQ** (`v2/03-rabbitmq-realtime`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Current checkpoint: 04 · Persist the conversation** (`v2/04-postgres-history`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop

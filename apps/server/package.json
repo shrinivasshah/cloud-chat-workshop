@@ -6,6 +6,7 @@
   "dependencies": {
     "@workshop/core": "1.0.0",
     "amqplib": "^0.10.9",
-    "ws": "^8.18.3"
+    "ws": "^8.18.3",
+    "pg": "^8.16.3"
   }
 }

@@ -7,7 +7,7 @@ export async function connectBroker() {
     try {
       const connection = await amqp.connect(process.env.AMQP_URL || 'amqp://workshop:workshop-local@127.0.0.1:5678');
       connection.on('error', error => console.error('RabbitMQ connection:', error.message));
-      connection.on('close', () => { console.error('RabbitMQ disconnected; restart to reconnect safely'); process.exit(1); });
+      connection.on('close', () => { if (connection.workshopClosing) return; console.error('RabbitMQ disconnected; restart to reconnect safely'); process.exit(1); });
       const channel = await connection.createConfirmChannel();
       channel.on('error', error => { console.error('RabbitMQ channel:', error.message); process.exit(1); });
       await channel.assertExchange(EXCHANGE, 'fanout', { durable: true });

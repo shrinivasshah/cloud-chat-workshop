@@ -7,3 +7,7 @@ Passed: 3 Node unit tests; Next.js production build; HTTP smoke against the prod
 ## 02-rabbitmq-realtime
 
 Passed: unit tests (3), Compose config validation, both production container builds and all services healthy. Integration sent a message to backend-a and received it once on both backend-a and backend-b WebSockets while another room received nothing. Eight jobs were processed across both competing workers with unique IDs. Invalid input returned 400. Next.js API rewrite reached backend-a. No durable chat history yet.
+
+## 03-postgres-history
+
+Passed against the final reviewed code: 4 unit tests; production container builds; cross-backend/room-isolation/competing-worker integration; and database-container recreation plus both backend restarts, preserving message IDs/text through the named volume. Added transactional outbox, strict string/NUL/body validation, UTF-8-safe body decoding, graceful shutdown and requeue on transient worker failures. Recovery is a bounded 100-message snapshot, not unlimited replay or exactly-once transport.

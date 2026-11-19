@@ -1,21 +1,35 @@
 name: cloud-chat-workshop
 x-api: &api
-  build: { context: ., target: base }
   image: cloud-chat-api:local
   restart: unless-stopped
   networks: [chat]
   depends_on:
     rabbitmq: { condition: service_healthy }
+    postgres: { condition: service_healthy }
   environment: &api-env
     HOST: 0.0.0.0
     PORT: 4100
     AMQP_URL: amqp://workshop:workshop-local@rabbitmq:5672
+    DATABASE_URL: postgres://workshop:workshop-local@postgres:5432/workshop
   healthcheck:
     test: [CMD, node, -e, "fetch('http://localhost:4100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
     interval: 5s
     timeout: 3s
     retries: 20
 services:
+  postgres:
+    image: postgres:17.6-bookworm
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop-local
+      POSTGRES_DB: workshop
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [chat]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U workshop -d workshop"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
   rabbitmq:
     image: rabbitmq:4.1.4-management
     environment:
@@ -34,6 +48,7 @@ services:
     networks:
       chat:
         aliases: [backend]
+    build: { context: ., target: base }
     environment: { <<: *api-env, BACKEND_ID: backend-a }
     ports: ["127.0.0.1:4101:4100"]
   backend-b:
@@ -61,3 +76,4 @@ networks:
   chat:
 volumes:
   rabbit-data:
+  postgres-data:
