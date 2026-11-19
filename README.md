@@ -1,14 +1,14 @@
 # Cloud Chat Workshop · revised progression
 
-**Current checkpoint: 02 · Add a third person** (`v2/02-group-chat`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
+**Current checkpoint: 03 · Distribute with RabbitMQ** (`v2/03-rabbitmq-realtime`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
 ```sh
 cd ~/cloud-chat-workshop
 npm ci
-npm run dev
+docker --context colima compose up --build -d --wait --remove-orphans
 ```
 
-Open **http://127.0.0.1:3200**. Join three independent tabs with distinct names.
+Open **http://127.0.0.1:3100**. Try three tabs and follow messages across backend replicas.
 
 ## Recommended branches
 

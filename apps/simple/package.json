@@ -1,1 +1,0 @@
-{"name":"@workshop/simple","private":true,"version":"1.0.0","type":"module","dependencies":{"@workshop/core":"1.0.0","ws":"^8.18.3"}}

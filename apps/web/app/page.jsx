@@ -1,2 +1,2 @@
-import SimpleChat from './SimpleChat';
-export default function Page() { return <SimpleChat />; }
+import Chat from './Chat';
+export default function Page() { return <Chat />; }

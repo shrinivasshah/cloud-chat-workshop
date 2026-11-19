@@ -10,12 +10,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node scripts/dev-simple.mjs",
+    "dev": "npm run dev -w @workshop/web -- --hostname 127.0.0.1",
     "build": "npm run build -w @workshop/web",
-    "start": "WORKSHOP_PRODUCTION=1 node scripts/dev-simple.mjs",
+    "start": "npm run start -w @workshop/web -- --hostname 127.0.0.1",
     "test": "node --test tests/unit/*.test.js",
-    "test:progression": "playwright test tests/e2e/progression.spec.js",
-    "test:simple": "CHAT_MODE=group node scripts/test-simple.mjs"
+    "test:integration": "node scripts/integration.mjs",
+    "test:progression": "playwright test tests/e2e/progression.spec.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1"

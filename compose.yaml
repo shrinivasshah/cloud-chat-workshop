@@ -1,0 +1,63 @@
+name: cloud-chat-workshop
+x-api: &api
+  build: { context: ., target: base }
+  image: cloud-chat-api:local
+  restart: unless-stopped
+  networks: [chat]
+  depends_on:
+    rabbitmq: { condition: service_healthy }
+  environment: &api-env
+    HOST: 0.0.0.0
+    PORT: 4100
+    AMQP_URL: amqp://workshop:workshop-local@rabbitmq:5672
+  healthcheck:
+    test: [CMD, node, -e, "fetch('http://localhost:4100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+services:
+  rabbitmq:
+    image: rabbitmq:4.1.4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: workshop
+      RABBITMQ_DEFAULT_PASS: workshop-local
+    ports: ["127.0.0.1:5678:5672", "127.0.0.1:15680:15672"]
+    volumes: [rabbit-data:/var/lib/rabbitmq]
+    networks: [chat]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  backend-a:
+    <<: *api
+    networks:
+      chat:
+        aliases: [backend]
+    environment: { <<: *api-env, BACKEND_ID: backend-a }
+    ports: ["127.0.0.1:4101:4100"]
+  backend-b:
+    <<: *api
+    environment: { <<: *api-env, BACKEND_ID: backend-b }
+    ports: ["127.0.0.1:4102:4100"]
+  worker-a:
+    <<: *api
+    environment: { <<: *api-env, WORKER_ID: worker-a }
+    command: [node, apps/server/worker.js]
+    healthcheck: { disable: true }
+  worker-b:
+    <<: *api
+    environment: { <<: *api-env, WORKER_ID: worker-b }
+    command: [node, apps/server/worker.js]
+    healthcheck: { disable: true }
+  web:
+    build: { context: ., target: web }
+    image: cloud-chat-web:local
+    ports: ["127.0.0.1:3100:3100"]
+    networks: [chat]
+    depends_on:
+      backend-a: { condition: service_healthy }
+networks:
+  chat:
+volumes:
+  rabbit-data:

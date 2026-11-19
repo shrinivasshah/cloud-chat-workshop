@@ -1,8 +1,12 @@
-# Next.js starter: real chat first
+# 01: Next.js starter and system-design framing
 
-Three or more distinct local names. Run `npm ci`, `npm run dev`, and open http://127.0.0.1:3200. Messages travel over a real loopback WebSocket server on 4201. The server holds the newest 100 messages in memory, not browser-local state. It clears on restart.
+Run `npm ci`, `npm run dev`, then open http://127.0.0.1:3100. Send messages and change rooms. This checkpoint deliberately stores messages only in React state; another tab is independent and refresh clears them.
 
-Trace: browser → WebSocket server → each admitted browser. Next.js renders the page and client UI. Read [the revised guide](REVISED-PROGRESSION.md) for capacity, reconnect and test instructions.
+Checks: `npm test` and `npm run build`. UI and validation share the small `@workshop/core` package.
+
+## Trace the request
+
+Browser → Next.js page and client component → local state. A server component provides the page shell; the interactive component owns input and rendering. Later branches add an API, broker and database without changing the user story.
 
 ## Vercel as an architecture case study
 
