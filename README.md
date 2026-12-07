@@ -2,6 +2,8 @@
 
 **Current checkpoint: 01 · Two people, one conversation** (`v2/01-two-person`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
+Follow [the one-time setup for Mac or WSL 2](docs/SETUP.md).
+
 ```sh
 cd ~/cloud-chat-workshop
 npm ci
@@ -21,9 +23,9 @@ Open **http://127.0.0.1:3200**. Join as Ada in one tab and Ben in another. The s
 - `v2/07-testing-ci`: Prove every layer
 - `v2/08-local-model-catchup`: Local model catch-up
 
-[Exact checkout, run and test commands](docs/REVISED-PROGRESSION.md) · [shadcn/ui provenance](docs/UI-PROVENANCE.md)
+[Mac and WSL 2 setup](docs/SETUP.md) · [Exact checkout, run and test commands](docs/REVISED-PROGRESSION.md) · [shadcn/ui provenance](docs/UI-PROVENANCE.md)
 
-Stop the current dev process or this project’s Compose stack before switching. Run `npm ci` after each checkout. Never delete volumes merely to switch lessons. `main` and all original `01-…` through `07-…` branches are unchanged. `07-local-model-catchup` is the original final fallback.
+Stop the current dev process or this project’s Compose stack before switching. Run `npm ci` when a lesson needs host Node.js (lessons 01–02 and tests). Never delete volumes merely to switch lessons. `main` and all original `01-…` through `07-…` branches are unchanged. `07-local-model-catchup` is the original final fallback.
 
 ## Boundaries
 
