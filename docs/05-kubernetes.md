@@ -1,6 +1,18 @@
 # 05: The same application on local Kubernetes
 
-Prerequisites: the workshop kind cluster, Docker images and Helm. The original setup already created the cluster; do not recreate it. `npm run kube:deploy` checks that `.local/kubeconfig` addresses loopback, lints/renders the chart, loads the two local images into kind and installs only namespace `cloud-chat-workshop`. It never uses the global kubeconfig. Build the images first with `docker --context colima compose build`.
+Install Node.js 24, kind, kubectl and Helm on your Mac or **inside Ubuntu on WSL 2**. Use the same Docker engine for Compose and kind; Docker Desktop’s built-in Kubernetes is not needed.
+
+```sh
+docker info
+mkdir -p .local
+KIND_EXPERIMENTAL_PROVIDER=docker kind get clusters
+# First time only: run this if cloud-chat-workshop is not listed.
+KIND_EXPERIMENTAL_PROVIDER=docker kind create cluster --name cloud-chat-workshop --config infrastructure/kind.yaml --kubeconfig "$PWD/.local/kubeconfig" --wait 120s
+docker compose build
+npm run kube:deploy
+```
+
+If the cluster already exists but the local kubeconfig is missing or stale, run `KIND_EXPERIMENTAL_PROVIDER=docker kind export kubeconfig --name cloud-chat-workshop --kubeconfig "$PWD/.local/kubeconfig"`. Do not recreate the cluster just to switch lessons. The deployment script checks that the API endpoint is loopback, loads the local images, and deploys only to the workshop namespace. It does not change your global Kubernetes context. See the [kind WSL 2 guide](https://kind.sigs.k8s.io/docs/user/using-wsl2/) if you cannot reach the local ports.
 
 Run `npm run test:kube` to test two specific backend pods, the NGINX Upgrade path and Postgres PVC history through a database-pod replacement. Tests use dedicated local port-forwards and close them afterward.
 

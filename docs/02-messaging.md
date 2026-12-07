@@ -1,6 +1,6 @@
 # 02: Fan-out is not competing consumption
 
-Run `npm ci`, then `docker --context colima compose up --build -d --wait`. Open http://127.0.0.1:3100. Open two tabs using `?backend=4101` and `?backend=4102`; their WebSocket subscriptions attach to different servers while HTTP sends use the Next.js API rewrite. Run `npm run test:integration` for deterministic cross-backend checks.
+Run `docker compose up --build -d --wait`. Open http://127.0.0.1:3100. Open two tabs using `?backend=4101` and `?backend=4102`; their WebSocket subscriptions attach to different servers while HTTP sends use the Next.js API rewrite. Run `npm ci && npm run test:integration` for deterministic cross-backend checks.
 
 ## Two distinct patterns
 

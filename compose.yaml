@@ -18,9 +18,8 @@ x-api: &api
     retries: 20
 services:
   proxy:
-    image: nginx:1.28-alpine
+    build: ./infrastructure/nginx
     ports: ["127.0.0.1:8088:8080"]
-    volumes: [./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro]
     networks: [chat]
     depends_on:
       backend-a: { condition: service_healthy }
