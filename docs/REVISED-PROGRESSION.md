@@ -4,11 +4,13 @@ This revision starts with a real, deliberately small two-person conversation, no
 
 ## Exact checkout and run commands
 
+First follow [setup for Mac or WSL 2](SETUP.md). Run WSL commands from Ubuntu, not PowerShell.
+
 Before changing branches, stop the current host dev process with Ctrl-C and preserve any edits. If running a Compose checkpoint, stop only this project's services:
 
 ```sh
 cd ~/cloud-chat-workshop
-docker --context colima compose stop
+docker compose stop
 ```
 
 Never remove named volumes to switch lessons. Do not run global Docker prune. On the original Mac, `main` is the preserved initial setup, not the app. The GitHub default branch is `course`.
@@ -53,16 +55,16 @@ WORKSHOP_SIMPLE=group BASE_URL=http://127.0.0.1:3200 npm run test:progression --
 
 ```sh
 git switch v2/03-rabbitmq-realtime
-npm ci
-docker --context colima compose up --build -d --wait --remove-orphans
-npm run test:integration
+docker compose up --build -d --wait --remove-orphans
 ```
 
 Open **http://127.0.0.1:3100**. Three or more tabs can choose display names and rooms. These are no longer exclusive seats: presence/seat ownership was process-local in the simple lesson; this distributed lesson deliberately does **not** pretend that one backend's connection count is a global identity registry. Each backend gets its own RabbitMQ fan-out subscriber. Jobs use a distinct shared competing-consumer queue.
 
+To run the optional integration check: `npm ci && npm run test:integration`.
+
 ### 4–8. Add one layer
 
-Stop Compose before each checkout. Then use the branch command below followed by `npm ci` and the same `compose up --build -d --wait --remove-orphans` command. Branches 05–08 use **http://127.0.0.1:8088**; branch 04 still uses 3100.
+Stop Compose before each checkout. Then use the branch command below followed by the same `docker compose up --build -d --wait --remove-orphans` command. Branches 05–08 use **http://127.0.0.1:8088**; branch 04 still uses 3100.
 
 ```sh
 git switch v2/04-postgres-history    # Named volume, room history, transaction + outbox
@@ -72,13 +74,14 @@ git switch v2/07-testing-ci         # Unit, RTL, API, browser tests; saved PR wo
 git switch v2/08-local-model-catchup # Bounded room retrieval, exact citations and evals
 ```
 
-These lines are alternatives, not a script to run all five checkouts in succession. On the final branch:
+These lines are alternatives, not a script to run all five checkouts in succession. Optional checks on the final branch:
 
 ```sh
+npm ci
 npm run seed:demo
 npm run verify
 npm run test:persistence
-npm run test:e2e:model # Optional: native Ollama with qwen2.5:1.5b installed
+npm run test:e2e:model # Optional: configure Ollama first (see Day 5 lab)
 ```
 
 Final demo: **http://127.0.0.1:8088/?room=workshop-demo**. `npm run kube:deploy` uses only `.local/kubeconfig` and the explicit local kind context; no global context change. The database in kind is separate from Compose. The original lesson documents retain their original 01–07 topic numbers, which are one less than v2 for infrastructure stages.
@@ -86,7 +89,10 @@ Final demo: **http://127.0.0.1:8088/?room=workshop-demo**. `npm run kube:deploy`
 ## Browser test setup
 
 ```sh
+# macOS
 PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install chromium
+# Ubuntu on WSL 2 (also installs Linux browser dependencies)
+PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install --with-deps chromium
 ```
 
 The pair/group progression tests run real network connections in three independent Chromium contexts, not mocked browser storage. Run them against their matching checked-out branch. The final suite separately tests three people on two different backend replicas. The small server protocol tests use temporary port 4202 and stop their own process.
@@ -95,4 +101,4 @@ The pair/group progression tests run real network connections in three independe
 
 In the original Mac checkout only, `git switch 07-local-model-catchup` returns to the unchanged original final code. Original refs are not included in the private GitHub upload. Other original `01-…` through `06-…` refs also remain intact. Runtime data is not versioned in Git; branch checkout does not reset it.
 
-Check `docker --context colima system df` and `colima ssh -- df -h /var/lib/docker` before builds. The existing 20 GB VM has limited headroom. Build just the changed service when appropriate: `docker --context colima compose up --build -d --wait --no-deps web`, then ensure the proxy is healthy. Do not delete unrelated images or volumes. Private GitHub source hosting is authorized; no paid services, public publishing, application cloud provisioning, global context changes or security setting changes are part of this workshop.
+Run `docker system df` before builds if disk space is low. Build just the changed service when appropriate: `docker compose up --build -d --wait --no-deps web`, then ensure the proxy is healthy. Do not delete unrelated images or volumes. Private GitHub source hosting is authorized; no paid services, public publishing, application cloud provisioning, global context changes or security setting changes are part of this workshop.

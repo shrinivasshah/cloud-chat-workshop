@@ -1,5 +1,13 @@
 # Verification log
 
+## Mac / WSL 2 setup revision (7 December 2026)
+
+- Compose configuration validated on all infrastructure checkpoints; both Docker-free starter checkpoints passed their unit and live protocol tests.
+- On Apple Silicon with Colima, a fresh disposable Compose stack passed HTTP health, API and Chromium tests, cross-backend WebSocket fan-out, competing RabbitMQ workers, and PostgreSQL durability after replacing its container. The NGINX image ran without any VM shared-file mount.
+- The optional AI API smoke and Chromium citation check passed with native loopback Ollama. The official container image provides ARM64 and AMD64 builds, but the image pull exceeded the available space in the existing Colima VM. The optional container profile was validated as configuration only; use the documented native workaround on a small Colima disk.
+- Helm template and lint passed. Kubernetes deployment was not repeated for this setup revision. WSL 2 steps were checked against official Docker and kind documentation; no live Windows/WSL machine was available. The Mac demo stack was stopped afterward.
+
+
 ## v2 revision: two-person first + actual shadcn/ui (19 November 2026)
 
 Completed on the same Apple M3 Mac. The default checkout is `v2/08-local-model-catchup`; the active Compose preview is **http://127.0.0.1:8088/?room=workshop-demo**. All original refs were compared against their saved SHA values and are unchanged, including `main` and `07-local-model-catchup` (`8bc8ead`). The original web image is also retained as `cloud-chat-web:original-v1` without duplicating its layers.
