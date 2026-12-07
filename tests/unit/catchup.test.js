@@ -15,3 +15,5 @@ test('external model endpoints are rejected',()=>{const previous=process.env.OLL
 test('exact excerpts cannot invent an assignee from an open question',()=>{const source={id:'q',ref:'S1',author:'Noah',text:'Open question: who will review the deployment?'};const result=validateSummary({selectedRefs:['S1']},[source]);assert.equal(result.actions.length,0);assert.equal(result.decisions.length,0);assert.equal(result.questions[0].text,source.text);});
 
 test('explicit commitments and open questions survive model omissions',()=>{const {sources}=selectSources(messages);const result=validateSummary({selectedRefs:['S1']},sources);assert.equal(result.actions[0].text,messages[1].text);});
+
+test('the Compose-only Ollama service is a valid local endpoint',()=>{const previous=process.env.OLLAMA_URL;try{process.env.OLLAMA_URL='http://ollama:11434';assert.equal(localModelUrl().hostname,'ollama');}finally{if(previous===undefined)delete process.env.OLLAMA_URL;else process.env.OLLAMA_URL=previous;}});

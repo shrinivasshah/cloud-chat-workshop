@@ -24,4 +24,30 @@ test('mobile layout stays within the viewport',async({page})=>{
  await expect(page.getByRole('button',{name:'Send message'})).toBeVisible();
 });
 
-test('local catch-up shows real cited excerpts',async({page})=>{test.skip(!process.env.RUN_LOCAL_MODEL,'Run with RUN_LOCAL_MODEL=1 after installing the local model and seeding the demo.');test.setTimeout(90000);await page.goto('/?room=workshop-demo');await expect(page.getByRole('heading',{name:'#workshop-demo',exact:true})).toBeVisible();await expect(page.getByRole('status')).toContainText('Connected');await expect(page.getByRole('button',{name:'Catch me up'})).toBeEnabled();await page.getByRole('button',{name:'Catch me up'}).click();const summary=page.getByRole('region',{name:'Room catch-up'});await expect(summary).toBeVisible({timeout:70000});await expect(summary).toContainText('qwen2.5:1.5b');expect(await summary.locator('a[href^="#message-"]').count()).toBeGreaterThan(0);await summary.locator('a[href^="#message-"]').first().click();expect(new URL(page.url()).hash).toMatch(/^#message-/);await page.screenshot({path:'.local/workshop-final.png',fullPage:true});});
+test('local catch-up shows real cited excerpts',async({page})=>{
+ test.skip(!process.env.RUN_LOCAL_MODEL,'Run with RUN_LOCAL_MODEL=1 after starting the local model.');
+ test.setTimeout(90000);
+ const room='workshop-demo';
+ const history=await page.request.get('/api/rooms/'+room+'/messages');
+ expect(history.status()).toBe(200);
+ const {messages}=await history.json();
+ if (!messages.length) for (const data of [
+  {author:'Mira',text:'Decision: the workshop demo is on Friday.'},
+  {author:'Ada',text:'I will write the rollback checklist before Thursday.'},
+ ]) {
+  const response=await page.request.post('/api/rooms/'+room+'/messages',{data});
+  expect(response.status()).toBe(201);
+ }
+ await page.goto('/?room='+room);
+ await expect(page.getByRole('heading',{name:'#'+room,exact:true})).toBeVisible();
+ await expect(page.getByRole('status')).toContainText('Connected');
+ await page.getByRole('button',{name:'Catch me up'}).click();
+ const summary=page.getByRole('region',{name:'Room catch-up'});
+ await expect(summary).toBeVisible({timeout:70000});
+ await expect(summary).toContainText('qwen2.5:1.5b');
+ const citation=summary.locator('a[href^="#message-"]').first();
+ await expect(citation).toBeVisible();
+ await citation.click();
+ expect(new URL(page.url()).hash).toMatch(/^#message-/);
+ await page.screenshot({path:'.local/workshop-final.png',fullPage:true});
+});

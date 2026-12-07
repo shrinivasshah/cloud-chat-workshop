@@ -3,7 +3,7 @@ export class ModelError extends Error { constructor(message,status=503){super(me
 let busy=false;
 export function localModelUrl() {
  const url=new URL(process.env.OLLAMA_URL || 'http://127.0.0.1:11434');
- if(url.protocol!=='http:'||url.username||url.password||!['127.0.0.1','localhost','host.lima.internal','host.docker.internal'].includes(url.hostname)) throw new ModelError('Configure a local Ollama endpoint; external model services are disabled.');
+ if(url.protocol!=='http:'||url.username||url.password||!['127.0.0.1','localhost','host.lima.internal','host.docker.internal','ollama'].includes(url.hostname)) throw new ModelError('Configure a local Ollama endpoint; external model services are disabled.');
  return url;
 }
 export async function generateLocal(sources,{signal,fetchImpl=fetch,timeoutMs=60000}={}) {

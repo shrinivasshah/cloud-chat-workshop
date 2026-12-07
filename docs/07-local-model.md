@@ -2,9 +2,21 @@
 
 ## Run
 
-The normal chat works without AI. For this optional lab, install/run Ollama locally and run `ollama pull qwen2.5:1.5b`. On this Mac, the existing native Ollama service remains bound to loopback and Colima containers reach it at `http://host.lima.internal:11434`. No listener/security setting was changed. `OLLAMA_URL` and `OLLAMA_MODEL` can override the local endpoint/model. Docker Desktop users may need `http://host.docker.internal:11434`; never expose Ollama publicly to work around connectivity.
+Use native Ollama on Colima if your VM disk is small. The normal chat and other lessons do not need the model container.
 
-Start Compose, run `npm run seed:demo`, then open http://127.0.0.1:8088/?room=workshop-demo and click **Catch me up**. Source links jump to the original messages; expandable excerpts work even if a browser missed a live event. `npm run test:model` tests the actual local model through the API. `npm run test:e2e:model` tests the real button/citations in Chromium. `npm run evaluate:model` runs two synthetic fixtures directly against local Ollama and writes `evaluation/latest-local-report.json`.
+Normal chat needs no AI install. The optional Compose profile runs Ollama in a container on Mac and WSL 2, without publishing an Ollama port.
+
+```sh
+docker compose --profile ai up -d --wait ollama
+docker compose --profile ai exec ollama ollama pull qwen2.5:1.5b
+docker compose --profile ai up --build -d --wait
+```
+
+Open http://127.0.0.1:8088/?room=workshop-demo, send several demo messages and click **Catch me up**. Source links jump to the original messages. The first download is roughly 4–4.5 GB for the image and model together (depending on CPU), and the files take more space after unpacking; the named volume retains the model. This path uses CPU and can be slower than native Ollama on Apple Silicon. Stop with `docker compose --profile ai stop`.
+
+On Mac with Colima, the lighter option is native Ollama: start Ollama locally, run `ollama pull qwen2.5:1.5b` in the Mac terminal, and set `OLLAMA_URL=http://host.lima.internal:11434` in the repo’s local `.env`, then run normal Compose without the profile. Docker Desktop can use `http://host.docker.internal:11434` only if native Ollama is reachable through it; prefer the profile rather than changing listener settings. The Kubernetes lesson covers chat; use Compose for the portable AI lab.
+
+With Node.js 24 and `npm ci`, `npm run seed:demo` adds a sample room. `npm run test:model` and `npm run test:e2e:model` exercise the live model via the app. The standalone `npm run evaluate:model` is for a native loopback Ollama and writes an evaluation report.
 
 Model used here: Qwen2.5 1.5B, Q4_K_M, approximately 986 MB, Ollama ID prefix `65ec06548149`. Official model page and license: https://ollama.com/library/qwen2.5:1.5b and https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE. The native service can use the Mac GPU; model keep-alive is one minute to release idle model memory.
 

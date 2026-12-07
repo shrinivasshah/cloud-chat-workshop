@@ -4,7 +4,7 @@
 
 ## Checkout discipline
 
-Each checkpoint is a committed, cumulative runnable snapshot. Preserve your own edits before switching. Stop the current Compose stack with `docker --context colima compose stop`, then `git switch <branch>` and `npm ci`. For branch 01 use `npm run dev`. For branches 02 onward use `docker --context colima compose up --build -d --wait --remove-orphans`. Removing orphan containers preserves named volumes; never add `-v` to a down command unless you deliberately intend to delete lab data.
+Each checkpoint is a committed, cumulative runnable snapshot. Preserve your own edits before switching. Stop the current Compose stack with `docker compose stop`, then `git switch <branch>` and `npm ci`. For branch 01 use `npm run dev`. For branches 02 onward use `docker compose up --build -d --wait --remove-orphans`. Removing orphan containers preserves named volumes; never add `-v` to a down command unless you deliberately intend to delete lab data.
 
 `main` preserves the initial setup commit. The completed application is on `07-local-model-catchup`.
 
@@ -38,7 +38,7 @@ Questions to ask:
 
 Compose alone is the normal development lab. Kubernetes is an additional local deployment, not a requirement for every lesson. Their databases are separate. Use the already-created kind cluster and explicit `.local/kubeconfig`; no global Kubernetes context is needed. Temporary test port-forwards close automatically.
 
-Runtime images were reduced to approximately 356 MB API and 431 MB web on the tested ARM Mac. Native Ollama's optional model adds about 986 MB on the Mac. Builds and kind image copies temporarily need extra disk; check `docker --context colima system df` and `colima ssh -- df -h /var/lib/docker` first. Leave several GB free. Do not run global prune commands that could remove unrelated work. The existing VM's CPU/memory/disk settings are not changed by this project.
+Runtime images were reduced to approximately 356 MB API and 431 MB web on the tested ARM Mac. Native Ollama's optional model adds about 986 MB on the Mac. Builds and kind image copies temporarily need extra disk; check `docker system df` first. Leave several GB free. Do not run global prune commands that could remove unrelated work. The project does not change your Docker engine settings.
 
 The application has no production authentication, room ACLs, TLS, high availability, queue retry/dead-letter policy, DB backup system or log retention. Endpoints are loopback-bound, and browser origins are restricted to local origins, but this is a teaching app rather than a secure multi-tenant product. Use test data only. Do not publish/deploy it as-is.
 

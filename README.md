@@ -2,10 +2,11 @@
 
 **Current checkpoint: 08 · Local model catch-up** (`v2/08-local-model-catchup`). Start with exactly two people, add a third, then add infrastructure. The entire UI uses real generated shadcn/ui components.
 
+Follow [the one-time setup for Mac or WSL 2](docs/SETUP.md).
+
 ```sh
 cd ~/cloud-chat-workshop
-npm ci
-docker --context colima compose up --build -d --wait --remove-orphans
+docker compose up --build -d --wait --remove-orphans
 ```
 
 Open **http://127.0.0.1:8088**. Try three tabs and follow messages across backend replicas.
@@ -21,9 +22,9 @@ Open **http://127.0.0.1:8088**. Try three tabs and follow messages across backen
 - `v2/07-testing-ci`: Prove every layer
 - `v2/08-local-model-catchup`: Local model catch-up
 
-[Exact checkout, run and test commands](docs/REVISED-PROGRESSION.md) · [shadcn/ui provenance](docs/UI-PROVENANCE.md)
+[Mac and WSL 2 setup](docs/SETUP.md) · [Exact checkout, run and test commands](docs/REVISED-PROGRESSION.md) · [shadcn/ui provenance](docs/UI-PROVENANCE.md)
 
-Stop the current dev process or this project’s Compose stack before switching. Run `npm ci` after each checkout. Never delete volumes merely to switch lessons. `main` and all original `01-…` through `07-…` branches are unchanged. `07-local-model-catchup` is the original final fallback.
+Stop the current dev process or this project’s Compose stack before switching. Run `npm ci` when a lesson needs host Node.js (lessons 01–02 and tests). Never delete volumes merely to switch lessons. `main` and all original `01-…` through `07-…` branches are unchanged. `07-local-model-catchup` is the original final fallback.
 
 ## Boundaries
 
@@ -31,7 +32,7 @@ Local unauthenticated teaching app, not a public product. Use test data. No host
 
 ## Complete app and verification
 
-Open **http://127.0.0.1:8088/?room=workshop-demo**. `npm run seed:demo` adds the synthetic lesson conversation. Optional catch-up uses the existing native Ollama model `qwen2.5:1.5b` and shows exact citations, not unchecked paraphrases. Selection relevance remains imperfect.
+Open **http://127.0.0.1:8088/?room=workshop-demo**. `npm run seed:demo` adds the synthetic lesson conversation. Optional catch-up uses [local Ollama](docs/07-local-model.md) and shows exact citations, not unchecked paraphrases. Selection relevance remains imperfect.
 
 ```sh
 npm run verify

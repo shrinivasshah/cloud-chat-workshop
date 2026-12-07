@@ -1,4 +1,4 @@
-# Local workshop cluster. The API is reachable only on this Mac's loopback interface.
+# Local workshop cluster. The API is reachable only on the host loopback interface.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 networking:
